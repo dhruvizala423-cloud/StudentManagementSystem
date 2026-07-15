@@ -1,0 +1,52 @@
+﻿@model IEnumerable<StudentManagementSystem.Models.Fee>
+
+@if (TempData["Sucess"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <strong>Done!</strong>@TempData["Sucess"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+<h2>Fee List</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Add Fee</a>
+</p>
+
+<table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Year</th>
+            <th>Month</th>
+            <th>Fee Date</th>
+            <th>Fee Head</th>
+            <th>Amount</th>
+            <th>Student</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Year</td>
+                <td>@item.Month</td>
+                <td>@item.FeeDate</td>
+                <td>@item.FeeHead</td>
+                <td>@item.Amount</td>
+                <td>@item.Student?.FullName</td>
+
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.FeeId" class="btn btn-info btn-sm">Details</a>
+                    <a asp-action="Edit" asp-route-id="@item.FeeId" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.FeeId" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>

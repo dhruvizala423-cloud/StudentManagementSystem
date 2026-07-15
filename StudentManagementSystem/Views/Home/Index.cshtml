@@ -1,0 +1,766 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container-fluid">
+
+    <!-- Welcome Banner -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="welcome-card">
+
+                <div>
+
+                    <h2>
+
+                        Good
+
+                        @(DateTime.Now.Hour < 12 ? "Morning" :
+
+                        DateTime.Now.Hour < 17 ? "Afternoon" : "Evening")
+
+                        Admin 👋
+
+                    </h2>
+
+                    <p>
+                        Manage your entire college from one dashboard.
+                    </p>
+
+                </div>
+
+                @* <img src="~/images/dashboard.png" class="welcome-image" /> *@
+
+            </div>
+
+
+            <!-- Statistics -->
+
+            <div class="row mt-4 g-4">
+
+                <div class="col-xl-3 col-md-6">
+
+                    <div class="dashboard-card student">
+
+                        <div>
+
+                            <h6>Total Students</h6>
+
+                            <h2 class="counter" data-target="@ViewBag.TotalStudents">0</h2>
+
+                            <small>+12 Today</small>
+                            <div class="progress mt-3">
+
+                                <div class="progress-bar bg-white"
+                                     style="width:75%"></div>
+
+                            </div>
+
+                        </div>
+
+                        <i class="bi bi-people-fill"></i>
+
+                    </div>
+
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+
+                    <div class="dashboard-card teacher">
+
+                        <div>
+
+                            <h6>Total Teachers</h6>
+
+                            <h2 class="counter" data-target="@ViewBag.TotalTeachers">0</h2>
+
+                            <small>+2 Today</small>
+
+                        </div>
+
+                        <i class="bi bi-person-workspace"></i>
+
+                    </div>
+
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+
+                    <div class="dashboard-card course">
+
+                        <div>
+
+                            <h6>Courses</h6>
+
+                    
+                            <h2 class="counter" data-target="@ViewBag.TotalCourses">0</h2>
+
+                        </div>
+
+                        <i class="bi bi-book-half"></i>
+
+                    </div>
+
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+
+                    <div class="dashboard-card department">
+
+                        <div>
+
+                            <h6>Departments</h6>
+
+                            <h2 class="counter" data-target="@ViewBag.TotalDepartments">0</h2>
+
+                        </div>
+
+                        <i class="bi bi-building"></i>
+
+                    </div>
+
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+
+                    <div class="dashboard-card attendance">
+
+                        <div>
+
+                            <h6>Attendance</h6>
+
+                            <h2>94%</h2>
+
+                        </div>
+
+                        <i class="bi bi-calendar-check-fill"></i>
+
+                    </div>
+
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+
+                    <div class="dashboard-card fee">
+
+                        <div>
+
+                            <h6>Fees</h6>
+
+                            <h2>₹@ViewBag.TotalFees</h2>
+
+                        </div>
+
+                        <i class="bi bi-cash-stack"></i>
+
+                    </div>
+
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+
+                    <div class="dashboard-card marks">
+
+                        <div>
+
+                            <h6>Marks</h6>
+
+                            <h2>@ViewBag.TotalMarks</h2>
+
+                        </div>
+
+                        <i class="bi bi-pencil-square"></i>
+
+                    </div>
+
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+
+                    <div class="dashboard-card result">
+
+                        <div>
+
+                            <h6>Results</h6>
+
+                            <h2>@ViewBag.TotalResults</h2>
+
+                        </div>
+
+                        <i class="bi bi-award-fill"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Quick Actions -->
+
+            <div class="row mt-5">
+
+                <div class="col-12">
+
+                    <div class="card shadow border-0">
+
+                        <div class="card-body">
+
+                            <h4 class="mb-4">Quick Actions</h4>
+
+                            <div class="d-flex flex-wrap gap-3">
+
+                                <a asp-controller="Student" asp-action="Create" class="btn btn-primary">
+                                    <i class="bi bi-person-plus-fill"></i> Add Student
+                                </a>
+
+                                <a asp-controller="Teacher" asp-action="Create" class="btn btn-success">
+                                    <i class="bi bi-person-workspace"></i> Add Teacher
+                                </a>
+
+                                <a asp-controller="Attendance" asp-action="Create" class="btn btn-info text-white">
+                                    <i class="bi bi-calendar-check-fill"></i> Attendance
+                                </a>
+
+                                <a asp-controller="Fee" asp-action="Create" class="btn btn-warning text-white">
+                                    <i class="bi bi-cash-stack"></i> Collect Fee
+                                </a>
+
+                                <a asp-controller="Marks" asp-action="Create" class="btn btn-secondary">
+                                    <i class="bi bi-pencil-square"></i> Add Marks
+                                </a>
+
+                                <a asp-controller="Result" asp-action="Create" class="btn btn-danger">
+                                    <i class="bi bi-award-fill"></i> Publish Result
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        <div class="row mt-4">
+
+            <!-- ================= Charts ================= -->
+
+            <div class="row mt-4">
+
+                <!-- Student Admission -->
+
+                <div class="col-lg-8">
+
+                    <div class="card dashboard-shadow">
+
+                        <div class="card-header bg-white border-0">
+
+                            <h5 class="mb-0">
+                                <i class="bi bi-bar-chart-fill text-primary"></i>
+                                Student Admissions
+                            </h5>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <canvas id="studentChart" height="110"></canvas>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Attendance -->
+
+                <div class="col-lg-4">
+
+                    <div class="card dashboard-shadow">
+
+                        <div class="card-header bg-white border-0">
+
+                            <h5 class="mb-0">
+
+                                <i class="bi bi-pie-chart-fill text-success"></i>
+
+                                Attendance
+
+                            </h5>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <canvas id="attendanceChart"></canvas>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="row mt-4">
+
+                <!-- Fee Collection -->
+
+                <div class="col-lg-6">
+
+                    <div class="card dashboard-shadow">
+
+                        <div class="card-header bg-white border-0">
+
+                            <h5>
+
+                                <i class="bi bi-graph-up-arrow text-warning"></i>
+
+                                Monthly Fee Collection
+
+                            </h5>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <canvas id="feeChart"></canvas>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Result -->
+
+                <div class="col-lg-6">
+
+                    <div class="card dashboard-shadow">
+
+                        <div class="card-header bg-white border-0">
+
+                            <h5>
+
+                                <i class="bi bi-award-fill text-danger"></i>
+
+                                Result Distribution
+
+                            </h5>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <canvas id="resultChart"></canvas>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="row mt-4">
+
+                <div class="col-lg-8">
+
+                    <div class="card shadow border-0">
+
+                        <div class="card-header d-flex justify-content-between">
+
+                            <h5>Recent Students</h5>
+
+                            <a asp-controller="Student"
+                               asp-action="Index"
+                               class="btn btn-primary btn-sm">
+
+                                View All
+
+                            </a>
+
+                        </div>
+
+                        <div class="card-body p-0">
+
+                            <table class="table table-hover align-middle mb-0">
+
+                                <thead class="table-light">
+
+                                    <tr>
+
+                                        <th>Name</th>
+
+                                        <th>Department</th>
+
+                                        <th>Course</th>
+
+                                        <th>Status</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    @* @foreach (var item in ViewBag.RecentStudents)
+                                    {
+                                        <tr>
+
+                                            <td>@item.FullName</td>
+
+                                            <td>@item.Department?.DepartmentName</td>
+
+                                            <td>@item.course.CourseName</td>
+
+                                            <td>
+
+                                                <span class="badge bg-success">
+
+                                                    Active
+
+                                                </span>
+
+                                            </td>
+
+                                        </tr>
+                                    } *@
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="col-lg-4">
+
+                    <div class="card shadow border-0">
+
+                        <div class="card-header">
+
+                            <h5>Notice Board</h5>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <div class="notice">
+
+                                📢 Internal Exam starts from 20 July
+
+                            </div>
+
+                            <div class="notice">
+
+                                💰 Last date of Fee Submission
+
+                            </div>
+
+                            <div class="notice">
+
+                                🎓 Annual Function Registration
+
+                            </div>
+
+                            <div class="notice">
+
+                                📚 New Course Available
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="row mt-4">
+
+                <div class="col-lg-6">
+
+                    <div class="card shadow border-0">
+
+                        <div class="card-header">
+
+                            <h5>Recent Fee Payments</h5>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <table class="table">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>Student</th>
+
+                                        <th>Amount</th>
+
+                                        <th>Status</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    @* @foreach (var fee in ViewBag.RecentFees)
+                                    {
+                                        <tr>
+
+                                            <td>@fee.student?.FullName</td>
+
+                                            <td>₹ @fee.Amount</td>
+
+                                            <td>
+
+                                                <span class="badge bg-success">
+
+                                                    Paid
+
+                                                </span>
+
+                                            </td>
+
+                                        </tr>
+                                    } *@
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-6">
+
+                    <div class="card shadow border-0">
+
+                        <div class="card-header">
+
+                            <h5>Today's Attendance</h5>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <table class="table">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>Name</th>
+
+                                        <th>Status</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                              @*       @foreach (var att in ViewBag.TodayAttendance)
+                                    {
+                                        <tr>
+
+                                            <td>@att.Student?.FullName</td>
+
+                                            <td>
+
+                                                @if (att.IsPresent)
+                                                {
+                                                    <span class="badge bg-success">
+
+                                                        Present
+
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-danger">
+
+                                                        Absent
+
+                                                    </span>
+                                                }
+
+                                            </td>
+
+                                        </tr>
+                                    }
+
+                                </tbody> *@
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="row mt-4">
+
+                <div class="col-lg-4">
+
+                    <div class="card shadow border-0">
+
+                        <div class="card-header">
+
+                            <h5>Calendar</h5>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <input type="date"
+                                   class="form-control" />
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-8">
+
+                    <div class="card shadow border-0">
+
+                        <div class="card-header">
+
+                            <h5>Quick Actions</h5>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <div class="row g-3">
+
+                                <div class="col-md-4">
+
+                                    <a asp-controller="Student"
+                                       asp-action="Create"
+                                       class="btn btn-primary w-100 p-3">
+
+                                        <i class="bi bi-person-plus-fill"></i>
+
+                                        <br>
+
+                                        Add Student
+
+                                    </a>
+
+                                </div>
+
+                                <div class="col-md-4">
+
+                                    <a asp-controller="Attendance"
+                                       asp-action="Create"
+                                       class="btn btn-success w-100 p-3">
+
+                                        <i class="bi bi-calendar-check-fill"></i>
+
+                                        <br>
+
+                                        Attendance
+
+                                    </a>
+
+                                </div>
+
+                                <div class="col-md-4">
+
+                                    <a asp-controller="Fee"
+                                       asp-action="Create"
+                                       class="btn btn-warning w-100 p-3">
+
+                                        <i class="bi bi-cash-stack"></i>
+
+                                        <br>
+
+                                        Collect Fee
+
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card shadow mt-4">
+
+                <div class="card-body">
+
+                    <div class="row">
+
+                        <div class="col">
+
+                            Today's Admission
+
+                            <h3>18</h3>
+
+                        </div>
+
+                        <div class="col">
+
+                            Today's Fees
+
+                            <h3>₹45,000</h3>
+
+                        </div>
+
+                        <div class="col">
+
+                            Present
+
+                            <h3>96%</h3>
+
+                        </div>
+
+                        <div class="col">
+
+                            Pending Fees
+
+                            <h3>12</h3>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+

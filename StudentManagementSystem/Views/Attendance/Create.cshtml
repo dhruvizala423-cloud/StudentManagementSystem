@@ -1,0 +1,35 @@
+﻿@model StudentManagementSystem.Models.Attendance
+
+<h2>Add Attendance</h2>
+
+<form asp-action="Create">
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label>Student</label>
+        <select asp-for="StudentId" asp-items="ViewBag.StudentId" class="form-control">
+            <option value="">Select Student</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Date"></label>
+        <input asp-for="Date" type="date" class="form-control" />
+    </div>
+
+    <div class="form-check mb-3">
+        <input asp-for="IsPresent" class="form-check-input" />
+        <label asp-for="IsPresent" class="form-check-label">Present</label>
+    </div>
+
+    <button type="submit" class="btn btn-success">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

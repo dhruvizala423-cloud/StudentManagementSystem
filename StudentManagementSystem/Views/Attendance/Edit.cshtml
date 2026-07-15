@@ -1,0 +1,27 @@
+﻿@model StudentManagementSystem.Models.Attendance
+
+<h2>Edit Attendance</h2>
+
+<form asp-action="Edit">
+
+    <input type="hidden" asp-for="AttendanceId" />
+
+    <div class="mb-3">
+        <label>Student</label>
+        <select asp-for="StudentId" asp-items="ViewBag.StudentId" class="form-control"></select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Date"></label>
+        <input asp-for="Date" type="date" class="form-control" />
+    </div>
+
+    <div class="form-check mb-3">
+        <input asp-for="IsPresent" class="form-check-input" />
+        <label asp-for="IsPresent" class="form-check-label">Present</label>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+
+</form>

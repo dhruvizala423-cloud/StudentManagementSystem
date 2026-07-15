@@ -1,0 +1,15 @@
+﻿@model StudentManagementSystem.Models.Fee
+
+<h2>Fee Details</h2>
+
+<table class="table table-bordered">
+    <tr><th>Year</th><td>@Model.Year</td></tr>
+    <tr><th>Month</th><td>@Model.Month</td></tr>
+    <tr><th>Fee Date</th><td>@Model.FeeDate</td></tr>
+    <tr><th>Fee Head</th><td>@Model.FeeHead</td></tr>
+    <tr><th>Amount</th><td>@Model.Amount</td></tr>
+    <tr><th>Student</th><td>@Model.Student?.FullName</td></tr>
+</table>
+
+<a asp-action="Edit" asp-route-id="@Model.FeeId" class="btn btn-warning">Edit</a>
+<a asp-action="Index" class="btn btn-secondary">Back</a>

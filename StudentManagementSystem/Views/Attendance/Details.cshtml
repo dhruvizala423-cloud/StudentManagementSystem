@@ -1,0 +1,21 @@
+﻿@model StudentManagementSystem.Models.Attendance
+
+<h2>Attendance Details</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Student</th>
+        <td>@Model.Student?.FullName</td>
+    </tr>
+    <tr>
+        <th>Date</th>
+        <td>@Model.Date.ToShortDateString()</td>
+    </tr>
+    <tr>
+        <th>Status</th>
+        <td>@(Model.IsPresent ? "Present" : "Absent")</td>
+    </tr>
+</table>
+
+<a asp-action="Edit" asp-route-id="@Model.AttendanceId" class="btn btn-warning">Edit</a>
+<a asp-action="Index" class="btn btn-secondary">Back</a>

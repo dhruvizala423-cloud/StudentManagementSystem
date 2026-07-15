@@ -1,0 +1,45 @@
+﻿@model IEnumerable<StudentManagementSystem.Models.Teacher>
+
+<h2>Teacher List</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Add Teacher</a>
+</p>
+
+<table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Subject</th>
+            <th>Salary</th>
+            <th width="220">Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.FullName</td>
+                <td>@item.Email</td>
+                <td>@item.Phone</td>
+                <td>@item.Subject</td>
+                <td>@item.Salary</td>
+
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.TeacherId" class="btn btn-info btn-sm">Details</a>
+
+                    <a asp-action="Edit" asp-route-id="@item.TeacherId" class="btn btn-warning btn-sm">Edit</a>
+
+                    <a asp-action="Delete" asp-route-id="@item.TeacherId" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>

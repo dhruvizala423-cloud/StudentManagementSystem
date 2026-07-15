@@ -1,0 +1,27 @@
+﻿@model StudentManagementSystem.Models.Result
+
+<h2>Result Details</h2>
+
+<table class="table">
+
+    <tr>
+        <th>Student</th>
+        <td>@Model.Student.FullName</td>
+    </tr>
+
+    <tr>
+        <th>Course</th>
+        <td>@Model.Course.CourseName</td>
+    </tr>
+
+    <tr>
+        <th>Exam</th>
+        <td>@Model.Marks.Exam</td>
+    </tr>
+
+    <tr>
+        <th>Grade</th>
+        <td>@Model.Grade</td>
+    </tr>
+
+</table>

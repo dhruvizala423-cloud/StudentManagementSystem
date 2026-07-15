@@ -1,0 +1,42 @@
+@model StudentManagementSystem.Models.Student
+
+<h2>Student Details</h2>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Name</th>
+        <td>@Model.FullName</td>
+    </tr>
+    <tr>
+        <th>Email</th>
+        <td>@Model.Email</td>
+    </tr>
+    <tr>
+        <th>Gender</th>
+        <td>@Model.Gender</td>
+    </tr>
+    <tr>
+        <th>Date Of Birth</th>
+        <td>@Model.DateOfBirth.ToShortDateString()</td>
+    </tr>
+    <tr>
+        <th>Phone</th>
+        <td>@Model.Phone</td>
+    </tr>
+    <tr>
+        <th>Address</th>
+        <td>@Model.Address</td>
+    </tr>
+    <tr>
+        <th>Department</th>
+        <td>@Model.Department?.DepartmentName</td>
+    </tr>
+    <tr>
+        <th>Course</th>
+        <td>@Model.Course?.CourseName</td>
+    </tr>
+</table>
+
+<a asp-action="Edit" asp-route-id="@Model.StudentId" class="btn btn-warning">Edit</a>
+<a asp-action="Index" class="btn btn-secondary">Back</a>

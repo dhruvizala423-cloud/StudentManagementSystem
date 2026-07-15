@@ -1,0 +1,114 @@
+﻿<nav class="navbar navbar-expand-lg dashboard-navbar">
+
+    <div class="container-fluid">
+
+        <!-- Sidebar Toggle -->
+        @*   <button class="btn toggle-btn" id="menu-toggle">
+
+            <i class="bi bi-list"></i>
+
+        </button> *@
+
+        <!-- Search -->
+
+        <div class="search-box">
+
+            <i class="bi bi-search"></i>
+
+            <input type="text"
+                   placeholder="Search anything...">
+
+        </div>
+        <partial name="_LoginPartial" />
+        <!-- Right Side -->
+
+        <div class="navbar-right">
+
+            <!-- Dark Mode -->
+
+            <button class="icon-btn" id="theme-toggle">
+
+                <i class="bi bi-moon-fill"></i>
+
+            </button>
+
+            <!-- Notification -->
+            @*   <button class="icon-btn position-relative">
+
+                <i class="bi bi-bell-fill"></i>
+
+                <span class="notification-dot"></span>
+
+            </button> *@
+
+            <!-- Messages -->
+            @*   <button class="icon-btn">
+
+                <i class="bi bi-envelope-fill"></i>
+
+            </button> *@
+
+            <!-- Profile -->
+            @* <div class="dropdown">
+
+                <button class="profile-btn dropdown-toggle"
+                        data-bs-toggle="dropdown">
+
+                    <img src="~/images/profile.jpg"
+                         class="profile-img" />
+
+                    <span>Admin</span>
+
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-end shadow">
+
+                    <li>
+
+                        <a class="dropdown-item" href="#">
+
+                            <i class="bi bi-person"></i>
+
+                            Profile
+
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <a class="dropdown-item" href="#">
+
+                            <i class="bi bi-gear"></i>
+
+                            Settings
+
+                        </a>
+
+                    </li>
+
+                    <li><hr class="dropdown-divider"></li>
+
+                    <li>
+
+                        <a class="dropdown-item text-danger"
+                           asp-controller="Account"
+                           asp-action="Logout">
+
+                            <i class="bi bi-box-arrow-right"></i>
+
+                            Logout
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </div> *@
+
+        </div>
+
+    </div>
+
+</nav>

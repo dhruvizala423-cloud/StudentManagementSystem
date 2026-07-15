@@ -1,0 +1,40 @@
+﻿@model StudentManagementSystem.Models.Course
+
+<h2>Course Details</h2>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Course Id</th>
+        <td>@Model.CourseId</td>
+    </tr>
+
+    <tr>
+        <th>Course Name</th>
+        <td>@Model.CourseName</td>
+    </tr>
+
+    <tr>
+        <th>Course Duration</th>
+        <td>@Model.CourseDuration</td>
+    </tr>
+
+    <tr>
+        <th>Course Fee</th>
+        <td>@Model.CourseFee</td>
+    </tr>
+
+    <tr>
+        <th>Department</th>
+        <td>@Model.Department?.DepartmentName</td>
+    </tr>
+
+</table>
+
+<a asp-action="Edit" asp-route-id="@Model.CourseId" class="btn btn-warning">
+    Edit
+</a>
+
+<a asp-action="Index" class="btn btn-secondary">
+    Back
+</a>

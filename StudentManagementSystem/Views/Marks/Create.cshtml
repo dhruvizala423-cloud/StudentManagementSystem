@@ -1,0 +1,32 @@
+﻿@model StudentManagementSystem.Models.Marks
+
+<h2>Add Marks</h2>
+
+<form asp-action="Create">
+
+    <div class="mb-3">
+        <label asp-for="Exam"></label>
+        <input asp-for="Exam" class="form-control" />
+        <span asp-validation-for="Exam" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Student</label>
+        <select asp-for="StudentId"
+                asp-items="ViewBag.StudentId"
+                class="form-select">
+            <option value="">Select Student</option>
+        </select>
+    </div>
+
+    <button class="btn btn-success">Save</button>
+
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

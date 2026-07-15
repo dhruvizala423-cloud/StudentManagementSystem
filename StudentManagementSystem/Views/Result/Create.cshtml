@@ -1,0 +1,84 @@
+﻿@model StudentManagementSystem.Models.Result
+
+<h2>Add Result</h2>
+
+
+<form asp-action="Create" method="post">
+
+
+    <div class="mb-3">
+
+        <label>Student</label>
+
+        <select asp-for="StudentId"
+                asp-items="ViewBag.StudentId"
+                class="form-control">
+
+            <option value="">Select Student</option>
+
+        </select>
+
+    </div>
+
+
+
+    <div class="mb-3">
+
+        <label>Course</label>
+
+        <select asp-for="CourseId"
+                asp-items="ViewBag.CourseId"
+                class="form-control">
+
+            <option value="">Select Course</option>
+
+        </select>
+
+    </div>
+
+
+
+    <div class="mb-3">
+
+        <label>Marks</label>
+
+        <select asp-for="MarksId"
+                asp-items="ViewBag.MarksId"
+                class="form-control">
+
+            <option value="">Select Marks</option>
+
+        </select>
+
+    </div>
+
+
+
+
+    <div class="mb-3">
+
+        <label>Grade</label>
+
+        <input asp-for="Grade"
+               class="form-control" />
+
+    </div>
+
+
+
+    <button class="btn btn-success">
+        Save
+    </button>
+
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+        Back
+    </a>
+
+
+</form>@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}

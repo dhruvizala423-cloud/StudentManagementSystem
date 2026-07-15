@@ -1,0 +1,26 @@
+﻿@model StudentManagementSystem.Models.Marks
+
+<h2>Marks Details</h2>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Marks Id</th>
+        <td>@Model.MarksId</td>
+    </tr>
+
+    <tr>
+        <th>Exam</th>
+        <td>@Model.Exam</td>
+    </tr>
+
+    <tr>
+        <th>Student</th>
+        <td>@Model.Student?.FullName</td>
+    </tr>
+
+</table>
+
+<a asp-action="Edit" asp-route-id="@Model.MarksId" class="btn btn-warning">Edit</a>
+
+<a asp-action="Index" class="btn btn-secondary">Back</a>

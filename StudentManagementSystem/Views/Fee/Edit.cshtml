@@ -1,0 +1,42 @@
+﻿@model StudentManagementSystem.Models.Fee
+
+<h2>Edit Fee</h2>
+
+<form asp-action="Edit">
+
+    <input type="hidden" asp-for="FeeId" />
+
+    <div class="mb-3">
+        <label asp-for="Year"></label>
+        <input asp-for="Year" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Month"></label>
+        <input asp-for="Month" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FeeDate"></label>
+        <input asp-for="FeeDate" type="date" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FeeHead"></label>
+        <input asp-for="FeeHead" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Amount"></label>
+        <input asp-for="Amount" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Student</label>
+        <select asp-for="StudentId" asp-items="ViewBag.StudentId" class="form-control"></select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+
+</form>

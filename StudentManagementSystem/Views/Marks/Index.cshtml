@@ -1,0 +1,40 @@
+﻿@model IEnumerable<StudentManagementSystem.Models.Marks>
+
+@{
+    ViewData["Title"] = "Marks List";
+}
+
+<h2>Marks List</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Add Marks</a>
+</p>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Marks Id</th>
+            <th>Exam</th>
+            <th>Student</th>
+            <th width="180">Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.MarksId</td>
+                <td>@item.Exam</td>
+                <td>@item.Student?.FullName</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.MarksId" class="btn btn-warning btn-sm">Edit</a>
+
+                    <a asp-action="Details" asp-route-id="@item.MarksId" class="btn btn-info btn-sm">Details</a>
+
+                    <a asp-action="Delete" asp-route-id="@item.MarksId" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

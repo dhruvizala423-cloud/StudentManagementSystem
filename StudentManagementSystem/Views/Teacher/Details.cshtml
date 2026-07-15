@@ -1,0 +1,35 @@
+﻿@model StudentManagementSystem.Models.Teacher
+
+<h2>Teacher Details</h2>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Name</th>
+        <td>@Model.FullName</td>
+    </tr>
+
+    <tr>
+        <th>Email</th>
+        <td>@Model.Email</td>
+    </tr>
+
+    <tr>
+        <th>Phone</th>
+        <td>@Model.Phone</td>
+    </tr>
+
+    <tr>
+        <th>Subject</th>
+        <td>@Model.Subject</td>
+    </tr>
+
+    <tr>
+        <th>Salary</th>
+        <td>@Model.Salary</td>
+    </tr>
+
+</table>
+
+<a asp-action="Edit" asp-route-id="@Model.TeacherId" class="btn btn-warning">Edit</a>
+<a asp-action="Index" class="btn btn-secondary">Back</a>

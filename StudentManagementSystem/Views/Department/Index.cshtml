@@ -1,0 +1,72 @@
+﻿@model IEnumerable<StudentManagementSystem.Models.Department>
+
+@{
+    ViewData["Title"] = "Index";
+}
+@if (TempData["Sucess"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <strong>Done!</strong>@TempData["Sucess"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+
+<h2>Department List</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">
+        Add Department
+    </a>
+</p>
+
+<table class="table table-bordered table-hover">
+
+    <thead class="table-dark">
+
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.First().DepartmentId)</th>
+            <th>@Html.DisplayNameFor(model => model.First().DepartmentName)</th>
+            <th width="220">Action</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>@item.DepartmentId</td>
+
+                <td>@item.DepartmentName</td>
+
+                <td>
+
+                    <a asp-action="Edit"
+                       asp-route-id="@item.DepartmentId"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a asp-action="Details"
+                       asp-route-id="@item.DepartmentId"
+                       class="btn btn-info btn-sm">
+                        Details
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@item.DepartmentId"
+                       class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>
