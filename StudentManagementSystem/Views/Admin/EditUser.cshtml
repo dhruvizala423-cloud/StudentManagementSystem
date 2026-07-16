@@ -1,0 +1,28 @@
+﻿@using StudentManagementSystem.ViewModel
+@model UserViewModel
+ @if (TempData["Message"] != null)
+{
+    <div>
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+            <strong>Message!</strong> @TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+
+    </div>
+}
+<div class="container">
+    <h1 class="p-2 bg-body-tertiary">Change User Role</h1>
+</div>
+<hr />
+<div class="container p-3 bg-body-tertiary">
+    <form method="post">
+        <label asp-for="EmailId" class="form-label">User Email</label>
+        <input type="email" class="form-control" asp-for="EmailId" readonly />
+        <span class="text-danger" asp-validation-for="EmailId"></span>
+
+        <label asp-for="Role" class="form-label">Select Role</label>
+        <select asp-for="Role" class="form-select" asp-items="@ViewBag.Roles"></select>
+        <span class="text-danger" asp-validation-for="Role"></span>
+        <input type="submit" class="btn btn-success text-white mt-2" value="Change Role" />
+    </form>
+</div>

@@ -1,4 +1,7 @@
-﻿<nav class="navbar navbar-expand-lg dashboard-navbar">
+﻿@using Microsoft.AspNetCore.Identity
+@inject UserManager<Users> userManager;
+@inject SignInManager<Users> SignInManager;
+<nav class="navbar navbar-expand-lg dashboard-navbar">
 
     <div class="container-fluid">
 
@@ -49,33 +52,37 @@
             </button> *@
 
             <!-- Profile -->
-            @* <div class="dropdown">
+            <div class="dropdown">
 
                 <button class="profile-btn dropdown-toggle"
                         data-bs-toggle="dropdown">
 
-                    <img src="~/images/profile.jpg"
-                         class="profile-img" />
-
-                    <span>Admin</span>
-
+                    @* <img src="~/images/profile.jpg"
+                         class="profile-img" /> *@
+                         <span class="ms-2">
+                             @User.Identity?.Name
+                         </span>
+                       
                 </button>
 
                 <ul class="dropdown-menu dropdown-menu-end shadow">
-
+                    <li class="dropdown-header">
+                        @User.Identity?.Name
+                    </li>
                     <li>
 
-                        <a class="dropdown-item" href="#">
+                        <a class="dropdown-item" asp-controller="Admin"
+                           asp-action="Profile">
 
                             <i class="bi bi-person"></i>
 
                             Profile
 
                         </a>
-
+      
                     </li>
 
-                    <li>
+                  @*   <li>
 
                         <a class="dropdown-item" href="#">
 
@@ -85,9 +92,9 @@
 
                         </a>
 
-                    </li>
+                    </li> *@
 
-                    <li><hr class="dropdown-divider"></li>
+                    @* <li><hr class="dropdown-divider"></li>
 
                     <li>
 
@@ -101,11 +108,11 @@
 
                         </a>
 
-                    </li>
+                    </li> *@
 
                 </ul>
 
-            </div> *@
+            </div>
 
         </div>
 

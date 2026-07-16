@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using StudentManagementSystem.Data;
@@ -6,6 +7,7 @@ using StudentManagementSystem.Models;
 
 namespace StudentManagementSystem.Controllers
 {
+    [Authorize]
     public class FeeController : Controller
     {
         private readonly ApplicationDbContext context;
@@ -14,11 +16,13 @@ namespace StudentManagementSystem.Controllers
         {
             this.context = context;
         }
+        [Authorize(Roles = "Admin,Student")]
         public async Task<IActionResult> Index()
         {
             var fees = await context.Fees.Include(f => f.Student).ToListAsync();
             return View(fees);
         }
+        [Authorize(Roles = "Admin,Student")]
         public async Task<IActionResult> Details(int? id)
         {
             var fees = await context.Fees.Include(f => f.Student).FirstOrDefaultAsync(f => f.FeeId == id);
@@ -29,6 +33,7 @@ namespace StudentManagementSystem.Controllers
             return View(fees);
         }
         [HttpGet]
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             ViewBag.StudentId = new SelectList(context.Students, "StudentId", "FullName");
@@ -48,6 +53,7 @@ namespace StudentManagementSystem.Controllers
             return View(fee);
         }
         [HttpGet]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int? id)
         {
             var fee = await context.Fees.FindAsync(id);
@@ -71,6 +77,7 @@ namespace StudentManagementSystem.Controllers
             return View(fee);
         }
         [HttpGet]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {
             var fees = await context.Fees.Include(f => f.Student).FirstOrDefaultAsync(f => f.FeeId == id);

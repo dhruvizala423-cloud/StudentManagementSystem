@@ -165,7 +165,7 @@
 
 .dark-mode {
     background: #1b1f27;
-    color: white;
+    color: black;
 }
 
     .dark-mode .dashboard-navbar {
@@ -331,4 +331,30 @@
 
 .dark {
     background: #374151;
+}
+
+
+
+.dashboard-shadow {
+    height: 100%;
+}
+
+.chart-card {
+    min-height: 380px;
+}
+
+.table-card {
+    min-height: 320px;
+}
+
+.notice-card {
+    min-height: 320px;
+}
+
+.calendar-card {
+    min-height: 220px;
+}
+
+.quick-action-card {
+    min-height: 220px;
 }

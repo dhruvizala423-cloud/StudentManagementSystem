@@ -158,48 +158,22 @@ const studentChart = document.getElementById("studentChart");
 
 if (studentChart) {
     new Chart(document.getElementById("studentChart"), {
-
         type: "bar",
-
         data: {
-
             labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
-
             datasets: [{
-
                 label: "Admissions",
-
-                data: [30, 42, 55, 38, 70, 85],
-
+                data: [30, 42, 55, 40, 68, 80],
                 backgroundColor: "#2563eb",
-
-                borderRadius: 10
-
+                borderRadius: 8
             }]
-
         },
-
-
         options: {
-
             responsive: true,
-
-            plugins: {
-
-                legend: {
-
-                    display: false
-
-                }
-
-            }
-
+            maintainAspectRatio: false
         }
-
     });
 }
-
-
 
 // ================= Attendance =================
 const attendanceChart = document.getElementById("attendanceChart");
@@ -235,38 +209,27 @@ if (attendanceChart) {
 
 
 // ================= Fee Chart =================
-
 const feeChart = document.getElementById("feeChart");
 
 if (feeChart) {
+
     new Chart(document.getElementById("feeChart"), {
-
         type: "line",
-
         data: {
-
             labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
-
             datasets: [{
-
                 label: "Fees",
-
                 data: [20000, 28000, 25000, 40000, 45000, 52000],
-
-                borderColor: "#2563eb",
-
-                backgroundColor: "rgba(37,99,235,.15)",
-
-                fill: true,
-
-                tension: .4
-
+                borderWidth: 3,
+                tension: 0.4,
+                fill: true
             }]
-
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
         }
-
     });
-
 }
 
 // ================= Result Chart =================

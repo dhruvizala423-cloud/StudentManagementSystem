@@ -1,4 +1,5 @@
-﻿    using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using StudentManagementSystem.Data;
@@ -6,6 +7,7 @@ using StudentManagementSystem.Models;
 
 namespace StudentManagementSystem.Controllers
 {
+    [Authorize(Roles = "Admin,Teacher,Student")]
     public class StudentController : Controller
     {
         private readonly ApplicationDbContext context;
@@ -13,6 +15,7 @@ namespace StudentManagementSystem.Controllers
         {
             this.context = context;
         }
+        [Authorize(Roles = "Admin,Teacher,Student")]
         public async Task<IActionResult> Index()
         {
             var student = await context.Students.Include(d => d.Department).Include(c => c.Course).ToListAsync();
@@ -45,6 +48,7 @@ namespace StudentManagementSystem.Controllers
             return View(student);
         }
         [HttpGet]
+        [Authorize(Roles = "Admin,Teacher,Student")]
         public async Task<IActionResult> Details(int? id)
         {
 

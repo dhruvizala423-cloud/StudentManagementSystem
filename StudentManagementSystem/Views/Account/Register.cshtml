@@ -1,0 +1,47 @@
+﻿@model StudentManagementSystem.ViewModel.RegisterViewModel
+@{
+    ViewData["Title"] = "Register User";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-sm-12 col-md-12 col-lg-6 p-3 regform">
+            <h1 class="mb-4 bg-body-secondary p-3 text-center text-dark">Register</h1>
+            <form method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label text-dark fw-bold"></label>
+                    <input asp-for="Name" class="form-control" />
+                    <span  class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label text-dark fw-bold"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label text-dark fw-bold"></label>
+                    <input asp-for="Password" class="form-control" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ConfirmPassword" class="form-label text-dark fw-bold"></label>
+                    <input asp-for="ConfirmPassword" class="form-control" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <input type="submit" class="btn btn-primary" value="Register" />
+                </div>
+                <p class="text-center text-dark mb-3">
+                    Already have account?<a asp-controller="Account" asp-action="Login" class="text-decoration-none">Login</a>
+                </p>
+                <div class="text-center">
+                    <a asp-controller="Home" asp-action="Index" class="text-decoration-none mt-3 text-dark ">Back</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

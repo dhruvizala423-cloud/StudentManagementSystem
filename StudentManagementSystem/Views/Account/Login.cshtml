@@ -1,33 +1,41 @@
 ﻿@model Users
-<div class="container">
-    @if (TempData["Message"] != null)
-    {
-        <div>
-            <div class="alert alert-warning alert-dismissible fade show" role="alert">
-                <strong>Message!</strong> @TempData["Message"]
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
-
-        </div>
-    }
+@{
+    ViewData["Title"] = "Login";
+}
+<div class="container-fluid">
     <div class="row">
-        <div class="col-lg-6 col-md-12 col-sm-12 p-3 bg-body-tertiary">
-            <h3>Login</h3>
-            <form action="Login" method="post">
-                <div>
-                    <label class="form-label">Email Id</label>
-                    <input type="text" class="form-control" asp-for="Email" />
+        <div class="col-sm-12 col-md-12 col-lg-6 p-3 bg-body-tertiary">
+            <h1 class="p-3 text-center">Login</h1>
+            <form method="post">
+                <div asp-validation-summary="ModelOnly" class="text-bg-danger"></div>
+
+                <div class="mb-2">
+                    <label asp-for="Email" class="form-label fw-bold"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
                 </div>
 
-                <div>
-                    <label class="form-label">Password</label>
-                    <input type="password" class="form-control" asp-for="PasswordHash" />
+                <div class="mb-2">
+                    <label asp-for="PasswordHash" class="form-label fw-bold"></label>
+                    <input asp-for="PasswordHash" class="form-control" />
+                    <span asp-validation-for="PasswordHash" class="text-danger"></span>
                 </div>
 
-                <div class="mt-2">
-                    <input type="submit" class="btn btn-success" value="Login" />
+                <div class="float-end">
+                    <a asp-controller="Account" asp-action="ForgotPassword" class="text-decoration-none">Forget Password?</a>
                 </div>
 
+                @* <div class="form-check mb-2">
+                    <input asp-for="RememberMe" class="form-check-input " />
+                    <label asp-for="RememberMe"></label>
+                </div> *@
+                <input type="submit" class="btn btn-success mb-2" value="Login" />
+                <p class="text-center mb-3">
+                    Don`t have an account?<a asp-controller="Account" asp-action="Register" class="text-decoration-none">Register</a>
+                </p>
+                <div class="text-center">
+                    <a asp-controller="Home" asp-action="Index">Back</a>
+                </div>
             </form>
         </div>
     </div>

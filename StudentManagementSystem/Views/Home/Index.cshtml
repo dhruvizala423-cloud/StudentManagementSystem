@@ -24,7 +24,9 @@
                     </h2>
 
                     <p>
-                        Manage your entire college from one dashboard.
+                        20 Students,
+                        4 New Admissions,
+                        2 Pending Fees
                     </p>
 
                 </div>
@@ -46,15 +48,10 @@
 
                             <h6>Total Students</h6>
 
-                            <h2 class="counter" data-target="@ViewBag.TotalStudents">0</h2>
+                            <h2 class="counter" data-target="@ViewBag.TotalStudents">0 Today</h2>
 
-                            <small>+12 Today</small>
-                            <div class="progress mt-3">
-
-                                <div class="progress-bar bg-white"
-                                     style="width:75%"></div>
-
-                            </div>
+                           
+                            
 
                         </div>
 
@@ -72,9 +69,10 @@
 
                             <h6>Total Teachers</h6>
 
-                            <h2 class="counter" data-target="@ViewBag.TotalTeachers">0</h2>
+                            <h2 class="counter" data-target="@ViewBag.TotalTeachers">0 Active</h2>
 
-                            <small>+2 Today</small>
+                          
+                         
 
                         </div>
 
@@ -94,6 +92,8 @@
 
                     
                             <h2 class="counter" data-target="@ViewBag.TotalCourses">0</h2>
+                           
+                            
 
                         </div>
 
@@ -112,7 +112,7 @@
                             <h6>Departments</h6>
 
                             <h2 class="counter" data-target="@ViewBag.TotalDepartments">0</h2>
-
+                          
                         </div>
 
                         <i class="bi bi-building"></i>
@@ -252,9 +252,9 @@
 
                 <!-- Student Admission -->
 
-                <div class="col-lg-8">
+                <div class="col-lg-6">
 
-                    <div class="card dashboard-shadow">
+                    <div class="card dashboard-shadow chart-card">
 
                         <div class="card-header bg-white border-0">
 
@@ -267,7 +267,7 @@
 
                         <div class="card-body">
 
-                            <canvas id="studentChart" height="110"></canvas>
+                            <canvas id="studentChart"></canvas>
 
                         </div>
 
@@ -277,7 +277,7 @@
 
                 <!-- Attendance -->
 
-                <div class="col-lg-4">
+                <div class="col-lg-6">
 
                     <div class="card dashboard-shadow">
 
@@ -368,7 +368,7 @@
 
             <div class="row mt-4">
 
-                <div class="col-lg-8">
+                <div class="col-lg-6">
 
                     <div class="card shadow border-0">
 
@@ -408,7 +408,7 @@
 
                                 <tbody>
 
-                                    @* @foreach (var item in ViewBag.RecentStudents)
+                                    @foreach (var item in ViewBag.RecentStudents)
                                     {
                                         <tr>
 
@@ -416,7 +416,7 @@
 
                                             <td>@item.Department?.DepartmentName</td>
 
-                                            <td>@item.course.CourseName</td>
+                                            <td>@item.Course.CourseName</td>
 
                                             <td>
 
@@ -429,7 +429,7 @@
                                             </td>
 
                                         </tr>
-                                    } *@
+                                    }
 
                                 </tbody>
 
@@ -443,9 +443,9 @@
 
 
 
-                <div class="col-lg-4">
+                <div class="col-lg-6">
 
-                    <div class="card shadow border-0">
+                    <div class="card shadow  dashboard-shadow notice-card border-0">
 
                         <div class="card-header">
 
@@ -520,11 +520,11 @@
 
                                 <tbody>
 
-                                    @* @foreach (var fee in ViewBag.RecentFees)
+                                    @foreach (var fee in ViewBag.RecentFees)
                                     {
                                         <tr>
 
-                                            <td>@fee.student?.FullName</td>
+                                            <td>@fee.Student?.FullName</td>
 
                                             <td>₹ @fee.Amount</td>
 
@@ -539,7 +539,7 @@
                                             </td>
 
                                         </tr>
-                                    } *@
+                                    }
 
                                 </tbody>
 
@@ -554,7 +554,7 @@
 
                 <div class="col-lg-6">
 
-                    <div class="card shadow border-0">
+                    <div class="card shadow dashboard-shadow table-card border-0">
 
                         <div class="card-header">
 
@@ -580,7 +580,7 @@
 
                                 <tbody>
 
-                              @*       @foreach (var att in ViewBag.TodayAttendance)
+                                    @foreach (var att in ViewBag.TodayAttendance)
                                     {
                                         <tr>
 
@@ -610,7 +610,7 @@
                                         </tr>
                                     }
 
-                                </tbody> *@
+                                </tbody>
 
                             </table>
 
@@ -623,101 +623,10 @@
             </div>
 
 
-            <div class="row mt-4">
-
-                <div class="col-lg-4">
-
-                    <div class="card shadow border-0">
-
-                        <div class="card-header">
-
-                            <h5>Calendar</h5>
-
-                        </div>
-
-                        <div class="card-body">
-
-                            <input type="date"
-                                   class="form-control" />
-
-                        </div>
-
-                    </div>
-
-                </div>
+            
 
 
-                <div class="col-lg-8">
-
-                    <div class="card shadow border-0">
-
-                        <div class="card-header">
-
-                            <h5>Quick Actions</h5>
-
-                        </div>
-
-                        <div class="card-body">
-
-                            <div class="row g-3">
-
-                                <div class="col-md-4">
-
-                                    <a asp-controller="Student"
-                                       asp-action="Create"
-                                       class="btn btn-primary w-100 p-3">
-
-                                        <i class="bi bi-person-plus-fill"></i>
-
-                                        <br>
-
-                                        Add Student
-
-                                    </a>
-
-                                </div>
-
-                                <div class="col-md-4">
-
-                                    <a asp-controller="Attendance"
-                                       asp-action="Create"
-                                       class="btn btn-success w-100 p-3">
-
-                                        <i class="bi bi-calendar-check-fill"></i>
-
-                                        <br>
-
-                                        Attendance
-
-                                    </a>
-
-                                </div>
-
-                                <div class="col-md-4">
-
-                                    <a asp-controller="Fee"
-                                       asp-action="Create"
-                                       class="btn btn-warning w-100 p-3">
-
-                                        <i class="bi bi-cash-stack"></i>
-
-                                        <br>
-
-                                        Collect Fee
-
-                                    </a>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
+              
 
             <div class="card shadow mt-4">
 

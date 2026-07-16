@@ -1,38 +1,36 @@
 ﻿@using Microsoft.AspNetCore.Identity
-@inject UserManager<Users> userManager
-@inject SignInManager<Users> signInManager
-<ul class="navbar-nav ms-auto">
-    @if (signInManager.IsSignedIn(User))
-    {
-        @if (User.IsInRole("Admin"))
-        {
-            <li class="nav-item">
-                <a class=" nav-link text-dark" asp-controller="Admin" asp-action="ListRoles">Role</a>
-            </li>
-            <li class="nav-item">
-                <a class=" nav-link text-dark" asp-controller="Admin" asp-action="ListUser">Users</a>
-            </li>
-            <li class="nav-item">
-                <a class=" nav-link text-dark" asp-controller="Admin" asp-action="Profile">Profile</a>
-            </li>
-        }
-        else if (User.IsInRole("User"))
-        {
+@inject UserManager<Users> userManager;
+@inject SignInManager<Users> SignInManager;
 
-        }
-        <li class="nav-item">
-            <a class=" nav-link text-dark" asp-controller="Account" asp-action="Logout">Logout</a>
+
+
+<ul class="navbar-nav ms-auto">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        
+        @* var user = userManager.Users.FirstOrDefault(item => item.Email == userManager.GetUserName(User));
+        string name = user.UserName; 
+        <li class="nav-item"> *@
+        @*     <a class="nav-link text-dark" asp-controller="Home" asp-action="profile"><i class="fa-solid fa-user mx-2"></i>@name </a>
         </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-controller="Account" asp-action="ChangePassword">Change Password</a>
+        </li>
+         *@
+      
     }
     else
     {
 
         <li class="nav-item">
-            <a class=" nav-link text-dark" asp-controller="Account" asp-action="Register">Register</a>
+            <a class="nav-link text-dark" asp-controller="Account" asp-action="Register"><i class="fa-solid fa-person mx-2"></i>register</a>
         </li>
-
         <li class="nav-item">
-            <a class=" nav-link text-dark" asp-controller="Account" asp-action="Login">Login</a>
+            <a class="nav-link text-dark" asp-controller="Account" asp-action="Login"><i class="fa-solid fa-user mx-2"></i>Login</a>
         </li>
     }
+
+
+
 </ul>
+

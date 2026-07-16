@@ -1,10 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using StudentManagementSystem.Data;
 using StudentManagementSystem.Models;
 
 namespace StudentManagementSystem.Controllers
 {
+    [Authorize]
     public class DepartmentController : Controller
     {
         private readonly ApplicationDbContext context;
@@ -14,12 +16,14 @@ namespace StudentManagementSystem.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "Admin")]
         public IActionResult Index()
         {
             var department = context.Departments.ToList();
             return View(department);
         }
         [HttpGet]
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             return View();
@@ -37,7 +41,9 @@ namespace StudentManagementSystem.Controllers
 
             return View(department);
         }
-        public async Task<IActionResult> Edit(int Id)
+        [HttpGet]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> Edit(int? Id)
         {
             var department = await context.Departments.FindAsync(Id);
             if (department == null)
@@ -62,7 +68,8 @@ namespace StudentManagementSystem.Controllers
 
             return View(department);
         }
-
+        
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Details(int id)
         {
             var department = await context.Departments.FirstOrDefaultAsync(x => x.DepartmentId == id);
@@ -73,6 +80,7 @@ namespace StudentManagementSystem.Controllers
             return View(department);
         }
         [HttpGet]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {
             var department = await context.Departments.FirstOrDefaultAsync(x => x.DepartmentId == id);

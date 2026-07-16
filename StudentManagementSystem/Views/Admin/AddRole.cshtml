@@ -1,0 +1,23 @@
+﻿@using Microsoft.AspNetCore.Identity
+@model IdentityRole
+ @if (TempData["Message"] != null)
+{
+    <div>
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+            <strong>Message!</strong> @TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+
+    </div>
+}
+<div class="container">
+    <h1 class="p-2 bg-body-tertiary">Add New Role</h1>
+</div>
+<hr />
+<div class="container p-3 bg-body-tertiary">
+    <form method="post">
+        <label asp-for="Name" class="form-label">New Role Name</label>
+        <input type="text" class="form-control" asp-for="Name" />
+        <input type="submit" class="btn btn-success text-white mt-2" value="Add Role" />
+    </form>
+</div>

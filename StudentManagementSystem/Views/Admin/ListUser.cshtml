@@ -1,0 +1,36 @@
+﻿@using Microsoft.AspNetCore.Identity
+@model IEnumerable<Users>
+ @if (TempData["Message"] != null)
+{
+    <div>
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+            <strong>Message!</strong> @TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+
+    </div>
+}
+<hr />
+<a class="btn btn-success text-white fw-bold m-3" asp-action="AddUser">Add User</a>
+<hr />
+<div class="container">
+    <table class="table table-striped table-dark">
+        <thead>
+            <tr>
+                <th>User Name</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>@user.NormalizedUserName</td>
+                    <td><a class="btn btn-warning text-white" asp-action="ViewUser" asp-route-id="@user.Id"> ViewUser</a></td>
+                    <td><a class="btn btn-warning text-white" asp-action="EditUser" asp-route-id="@user.Id"> Edit Role</a></td>
+
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

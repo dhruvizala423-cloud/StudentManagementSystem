@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using StudentManagementSystem.Data;
@@ -6,6 +7,7 @@ using StudentManagementSystem.Models;
 
 namespace StudentManagementSystem.Controllers
 {
+    [Authorize]
     public class CourseController : Controller
     {
         private readonly ApplicationDbContext context;
@@ -13,12 +15,14 @@ namespace StudentManagementSystem.Controllers
         {
             this.context = context;
         }
+        [Authorize(Roles = "Admin,Teacher")]
         public async Task<IActionResult> Index()
         {
             var courses = await context.Courses.Include(c => c.Department).ToListAsync();
             return View(courses);
         }
         [HttpGet]
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             ViewBag.Departments = new SelectList(context.Departments,
@@ -43,6 +47,7 @@ namespace StudentManagementSystem.Controllers
             return View(course);
         }
         [HttpGet]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int? id)
         {
             var course = await context.Courses.FindAsync(id);
@@ -77,6 +82,7 @@ namespace StudentManagementSystem.Controllers
             return View(course);
         }
 
+        [Authorize(Roles = "Admin,Teacher,Student")]
         public async Task<IActionResult> Details(int id)
         {
             var course = await context.Courses
@@ -90,6 +96,7 @@ namespace StudentManagementSystem.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {
             var course = await context.Courses

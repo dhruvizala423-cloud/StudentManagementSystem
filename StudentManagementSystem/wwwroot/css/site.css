@@ -1,3 +1,4 @@
+@import url('site.css');
 html {
   font-size: 14px;
 }
@@ -35,6 +36,8 @@ body {
     margin: 0;
     font-family: 'Segoe UI',sans-serif;
     background: #f5f7fb;
+    width: 100%;
+    overflow-x: hidden;
 }
 
 
@@ -55,6 +58,7 @@ body {
     left: 0;
     top: 0;
     overflow-y: auto;
+    position: fixed;
 }
 
 
@@ -139,3 +143,79 @@ body {
 }
 
 
+.footer {
+    position: relative;
+    width: 150%;
+    margin-top: 50px;
+}
+
+.dashboard-shadow {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,.08);
+}
+
+.chart-card {
+    height: 420px;
+}
+
+    .chart-card .card-body {
+        height: 350px;
+        position: relative;
+    }
+
+/* Dark Mode */
+
+.dark-mode {
+    background-color: #0F172A;
+    color: white;
+}
+
+    .dark-mode .card {
+        background-color: #1E293B;
+        color: white;
+    }
+
+    .dark-mode .sidebar {
+        background-color: #020617;
+    }
+
+    .dark-mode .navbar {
+        background-color: #1E293B;
+    }
+
+    .dark-mode table {
+        background-color: #1E293B;
+        color: white;
+    }
+
+    .dark-mode th {
+        background-color: #273549;
+        color: white;
+    }
+
+    .dark-mode td {
+        color: #CBD5E1;
+    }
+
+    .dark-mode .chart-container {
+        background-color: #1E293B;
+    }
+
+    .dark-mode .notice-board {
+        background-color: #1E293B;
+    }
+
+    .dark-mode input {
+        background-color: #1E293B;
+        color: white;
+    }
+
+    .dark-mode h1,
+    .dark-mode h2,
+    .dark-mode h3,
+    .dark-mode h4,
+    .dark-mode p,
+    .dark-mode span {
+        color: white;
+    }

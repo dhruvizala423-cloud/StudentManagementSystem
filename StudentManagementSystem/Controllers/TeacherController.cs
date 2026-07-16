@@ -1,10 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using StudentManagementSystem.Data;
 using StudentManagementSystem.Models;
 
 namespace StudentManagementSystem.Controllers
 {
+    [Authorize]
     public class TeacherController : Controller
     {
         private readonly ApplicationDbContext context;
@@ -13,12 +15,14 @@ namespace StudentManagementSystem.Controllers
         {
             this.context = context;
         }
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Index()
         {
             var teacher = await context.Teachers.ToListAsync();
             return View(teacher);
         }
         [HttpGet]
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             return View();
@@ -39,6 +43,7 @@ namespace StudentManagementSystem.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int? id)
         {
             var teacher = await context.Teachers.FindAsync(id);
@@ -69,6 +74,7 @@ namespace StudentManagementSystem.Controllers
         }
 
         [HttpGet]
+       
         public async Task<IActionResult> Details(int id)
         {
             var teachar = await context.Teachers.FirstOrDefaultAsync(x => x.TeacherId == id);
@@ -80,6 +86,7 @@ namespace StudentManagementSystem.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {
             var teacher = await context.Teachers.FindAsync(id);

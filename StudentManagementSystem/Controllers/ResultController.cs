@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using StudentManagementSystem.Data;
@@ -6,6 +7,7 @@ using StudentManagementSystem.Models;
 
 namespace StudentManagementSystem.Controllers
 {
+    [Authorize(Roles = "Admin,Teacher,Student")]
     public class ResultController : Controller
     {
         private readonly ApplicationDbContext context;
@@ -14,6 +16,7 @@ namespace StudentManagementSystem.Controllers
         {
             this.context = context;
         }
+        [Authorize(Roles = "Admin,Teacher,Student")]
         public async Task<IActionResult> Index()
         {
             var result = await context.Results
@@ -26,6 +29,7 @@ namespace StudentManagementSystem.Controllers
 
         // GET
         [HttpGet]
+        [Authorize(Roles = "Admin,Teacher,")]
         public IActionResult Create()
         {
             ViewBag.StudentId = new SelectList(context.Students, "StudentId", "FullName");
@@ -37,6 +41,7 @@ namespace StudentManagementSystem.Controllers
 
         // POST
         [HttpPost]
+        [Authorize(Roles = "Admin,Teacher,")]
         public async Task<IActionResult> Create(Result result)
         {
             if (ModelState.IsValid)
@@ -75,6 +80,7 @@ namespace StudentManagementSystem.Controllers
 
         // Edit
         [HttpGet]
+        [Authorize(Roles = "Admin,Teacher,")]
         public async Task<IActionResult> Edit(int? id)
         {
             var result = await context.Results.FindAsync(id);
@@ -107,6 +113,7 @@ namespace StudentManagementSystem.Controllers
         }
 
         // Details
+        [Authorize(Roles = "Admin,Teacher,Student")]
         public async Task<IActionResult> Details(int id)
         {
             var result = await context.Results
@@ -122,6 +129,8 @@ namespace StudentManagementSystem.Controllers
         }
 
         // Delete
+        [HttpGet]
+        [Authorize(Roles = "Admin,Teacher,")]
         public async Task<IActionResult> Delete(int? id)
         {
             var result = await context.Results

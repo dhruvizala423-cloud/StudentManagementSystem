@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using StudentManagementSystem.Data;
@@ -6,6 +7,7 @@ using StudentManagementSystem.Models;
 
 namespace StudentManagementSystem.Controllers
 {
+    [Authorize(Roles = "Admin,Teacher,Student")]
     public class MarksController : Controller
     {
         private readonly ApplicationDbContext context;
@@ -14,13 +16,14 @@ namespace StudentManagementSystem.Controllers
         {
             this.context = context;
         }
-
+        [Authorize(Roles = "Admin,Teacher,Student")]
         public async Task<IActionResult> Index()
         {
             var mark = await context.Marks.Include(m => m.Student).ToListAsync();
             return View(mark);
         }
         [HttpGet]
+        [Authorize(Roles = "Admin,Teacher")]
         public IActionResult Create()
         {
             ViewBag.StudentId = new SelectList(context.Students, "StudentId", "FullName");
@@ -39,6 +42,7 @@ namespace StudentManagementSystem.Controllers
             return View(marks);
         }
         [HttpGet]
+        [Authorize(Roles = "Admin,Teacher")]
         public async Task<IActionResult> Edit(int? id)
         {
             var marks = await context.Marks.FindAsync(id);
@@ -62,6 +66,7 @@ namespace StudentManagementSystem.Controllers
             return View(marks);
         }
         [HttpGet]
+        [Authorize(Roles = "Admin,Teacher")]
         public async Task<IActionResult> Delete(int? id)
         {
             var marks = await context.Marks.Include(m => m.Student).FirstOrDefaultAsync(m => m.MarksId == id);
@@ -80,6 +85,7 @@ namespace StudentManagementSystem.Controllers
             return RedirectToAction("Index");
         }
         [HttpGet]
+        [Authorize(Roles = "Admin,Teacher,Student")]
         public async Task<IActionResult> Details(int id)
         {
             var marks = await context.Marks.Include(m => m.Student).FirstOrDefaultAsync(m => m.MarksId == id);
